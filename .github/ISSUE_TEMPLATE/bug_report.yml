@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a reproducible compatibility or runtime problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: dropdown
+    id: webui
+    attributes:
+      label: WebUI
+      options:
+        - AUTOMATIC1111
+        - Forge
+        - reForge
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: webui_version
+    attributes:
+      label: WebUI version
+      placeholder: Commit hash or version string
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome 000, Firefox 000, Edge 000
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Do not include private prompts, generated images, or image Data URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant SD-LPP warnings
+      description: Include only relevant messages beginning with [SD-LPP]. Remove private information.
+      render: shell
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed private prompts, images, Data URLs, credentials, and unrelated logs.
+          required: true

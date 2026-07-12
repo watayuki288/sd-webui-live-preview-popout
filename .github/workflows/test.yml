@@ -1,0 +1,21 @@
+name: Validate extension
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check extension syntax
+        run: node --check javascript/live-preview-popout.js
+      - name: Test injected popout script
+        run: node tests/validate-popup-syntax.cjs
