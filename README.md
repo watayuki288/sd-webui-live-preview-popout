@@ -4,7 +4,7 @@ AUTOMATIC1111 Stable Diffusion WebUI / Stable Diffusion WebUI Forge（reForgeを
 
 WebUI右下の **Live Preview ↗** ボタンから別ウインドウを開き、次の情報を表示します。
 
-- 生成途中の最新画像
+- ライブプレビュー画像
 - 進捗率
 - ETA
 - 生成状態
@@ -15,7 +15,7 @@ WebUI右下の **Live Preview ↗** ボタンから別ウインドウを開き�
 ## 対応環境
 
 - AUTOMATIC1111 Stable Diffusion WebUI
-- Stable Diffusion WebUI Forge / reForge
+- Stable Diffusion WebUI Forge / reForge/ ForgeNeo
 - Chrome / Edge / Firefox
 
 外部ライブラリ、Python側の追加処理、独自ポーリング、WebSocketは使用しません。WebUIが行う既存の `/internal/progress` 通信を読み取り専用で監視します。A1111系の `fetch` と、Forge / reForge系で使われる `XMLHttpRequest` の両方に対応し、通信から取得できない場合だけDOMを予備経路として参照します。
